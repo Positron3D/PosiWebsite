@@ -31,6 +31,8 @@ Prusawire isn’t in active development after the R1 release, but we’ll contin
 
 Proton currently on the backburner, we plan on finishing it at some point, however this will be after our current projects.
 
+**Update, January 2027:** Proton is staying a tech demo. It won't be going into production.
+
 **What’s Next**
 
 We’ll be posting more detailed blogs on each of these projects in the coming weeks. We apologize for the lack of updates, but rest assured, we are doing things!

@@ -1,13 +1,13 @@
 ---
 type: reference
 title: Partners
-updated: 2026-11-05
+updated: 2027-01-01
 tags: [positron, partners, sponsors]
 ---
 
 # Partners
 
-The "Official Project Partners" grid on the homepage, in page order. How to add one: [`AGENTS.md` §4](../AGENTS.md). Chip styling: [[Partner Logo Chips]].
+The partner grid on the homepage and the Credits page (one shared `PARTNER_GRID` in `build.py`), in page order. How to add one: [`AGENTS.md` §4](../AGENTS.md). Chip styling: [[Partner Logo Chips]].
 
 | Partner (card title) | Link | Chip | Logo file / source |
 |---|---|---|---|
@@ -15,7 +15,6 @@ The "Official Project Partners" grid on the homepage, in page order. How to add 
 | SendCutSend | `https://sendcutsend.com` | `#cc2127` (logo's red), padding `8px` | `partner-sendcutsend.png`, cropped to the raygun |
 | Siraya Tech - Filaments and Resins | `https://siraya.tech/?sca_ref=10844692.cJs7XSw1FJ` (affiliate) | dark default | `partner-siraya.png` |
 | Prusa Research | `https://www.prusa3d.com/#a_aid=nomad&a_bid=11110002` (affiliate) | Prusa Orange `#fd5000` | `partner-prusa.png`, the **official white logo** from Prusa's media kit ([[Brand/Prusa]]) |
-| EIBOS3D - Filament Dryers | `https://shop.eibos3d.com/` | `#fff` (logo's white) | `partner-eibos.webp` |
 | Numakers - Filaments | `https://numakers.com/Positron3d` (Positron link) | dark default | `partner-numakers.webp`, from the supplied 2026 wordmark with the black text recoloured white |
 | KB3D - Positron Kits and Posi-Wrap | `https://kb-3d.com/store/affiliatepage/2143-kb3d-x-nomad.html?affp=22155` (affiliate) | dark default: their orange `#FAA241` wordmark is transparent and measures 7.75:1 on `#1E232B`, so it isn't recoloured | `partner-kb3d.svg`, KB3D's own site logo (`kb-3d.com/store/img/cms/KB3DLogoWEB.svg`), unmodified |
 
@@ -35,3 +34,4 @@ KB3D is also a kit retailer on `positron.html` (and the exclusive Posi-Wrap part
 - 2026-10-02: Numakers removed.
 - 2026-10-03: Numakers re-added, linking to `https://numakers.com/Positron3d`.
 - 2026-11-05: A 3DPrintTopia event photo (`3dprinttopia-sponsors.jpg`, two Positrons with partner plates) added under the partner grid, full container width with alt text and no caption (`.section-photo` in `style.css`).
+- 2027-01-01: EIBOS removed. The same grid now also shows on Credits as "Our Sponsors".
