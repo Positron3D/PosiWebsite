@@ -11,7 +11,7 @@ Newest first. One entry per styling or process call, with the reason.
 
 ## 2026-12-31: Site cleanup
 
-- **Gluon Extruder page added** (`gluon.html`): specs, flow tests and build cost from the team's own numbers and photos. Our Projects is now a 2 x 2 grid. New `.table` style for data tables.
+- **Gluon Extruder page added** (`gluon.html`): specs, flow tests and build cost from the team's own numbers and photos. Georgijs is credited for the design and testing, and the files link goes to the Slimstruder toolhead on Printables. Our Projects is now a 2 x 2 grid. New `.table` style for data tables.
 - **"Our Printers" is now "Our Projects"** in the nav, page, homepage and footer. The address stays `printers.html`, so old links work.
 - **Documentation is split by printer.** The Documentation page has separate Positron and Prusawire sections, and those two cards on Our Projects get a Documentation button (`.btn-row`), so nobody mixes up the two sets of docs. Proton gets none because it has none.
 - **Proton is a tech demo.** It isn't going into production, so the "beta in 2026" status is gone.
