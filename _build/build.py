@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 NAV_ITEMS = [
     ("Home", "index.html"),
-    ("Our Printers ▾", "printers.html"),  # dropdown handled specially
+    ("Our Projects ▾", "printers.html"),  # dropdown handled specially
     ("Documentation", "documentation.html"),
     ("Gallery", "gallery.html"),
     ("Blog", "blog.html"),
@@ -23,15 +23,16 @@ DISCORD = '<svg viewBox="0 -28.5 256 256" width="18" height="18" preserveAspectR
 def header(active):
     links = []
     for label, href in NAV_ITEMS:
-        if label.startswith("Our Printers"):
-            cur = ' aria-current="page"' if active in ("printers","positron","proton","prusawire") else ""
+        if label.startswith("Our Projects"):
+            cur = ' aria-current="page"' if active in ("printers","positron","proton","prusawire","gluon") else ""
             links.append(
                 '<li class="nav__item dropdown">'
-                f'<a href="printers.html" aria-haspopup="true"{cur}>Our Printers ▾</a>'
+                f'<a href="printers.html" aria-haspopup="true"{cur}>Our Projects ▾</a>'
                 '<ul class="dropdown__menu">'
                 '<li><a href="positron.html">Positron</a></li>'
                 '<li><a href="proton.html">Proton</a></li>'
                 '<li><a href="prusawire.html">Prusawire</a></li>'
+                '<li><a href="gluon.html">Gluon Extruder</a></li>'
                 '</ul></li>')
             continue
         ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
@@ -68,11 +69,12 @@ def footer(extra_scripts=""):
           <p>📍 Philadelphia, PA</p>
         </div>
         <div class="footer-col">
-          <h4>Printers</h4>
+          <h4>Projects</h4>
           <ul>
             <li><a href="positron.html">Positron</a></li>
             <li><a href="proton.html">Proton</a></li>
             <li><a href="prusawire.html">Prusawire</a></li>
+            <li><a href="gluon.html">Gluon Extruder</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -164,7 +166,7 @@ home_body = '''  <section class="hero">
       <h1>Compact. <span class="highlight">Portable.</span> Capable.</h1>
       <p class="lead">Positron is the ultimate portable 3D printer — lightweight, reliable, and fully open source, with an assembly approachable for makers of every skill level.</p>
       <div class="hero__cta">
-        <a class="btn" href="printers.html">Explore Our Printers</a>
+        <a class="btn" href="printers.html">Explore Our Projects</a>
         <a class="btn btn--ghost" href="positron.html">Build Your Own</a>
       </div>
     </div>
@@ -184,7 +186,7 @@ home_body = '''  <section class="hero">
       <div class="grid grid--3">
         <article class="card">
           <div class="card__media"><img src="assets/img/card-printers.jpg" alt="Positron printer" loading="lazy"></div>
-          <div class="card__body"><h3>Our Printers</h3><p>Meet the Positron, Prusawire, and more chaotic projects.</p><a class="btn btn--sm" href="printers.html">More Details</a></div>
+          <div class="card__body"><h3>Our Projects</h3><p>Meet the Positron, Prusawire, and more chaotic projects.</p><a class="btn btn--sm" href="printers.html">More Details</a></div>
         </article>
         <article class="card">
           <div class="card__media"><img src="assets/img/community-1.jpg" alt="Building a Positron kit" loading="lazy"></div>
@@ -239,11 +241,11 @@ write("index.html", page("index", "Positron 3D — Compact, Portable, Capable",
       "Positron is the ultimate portable 3D printer designed to be lightweight, reliable, and capable. Fully open source and an approachable assembly.", home_body))
 
 # ---------------------------------------------------------------- PRINTERS
-printers_body = page_hero("Our Printers", "At Positron3D, we make printers fun. Here are a few of our chaotic projects.", "feature-bg.jpg") + '''
+printers_body = page_hero("Our Projects", "At Positron3D, we make printers fun. Here are a few of our chaotic projects.", "feature-bg.jpg") + '''
 
   <section class="section">
     <div class="container">
-      <div class="grid grid--3">
+      <div class="grid grid--2 grid--projects">
         <article class="card">
           <div class="card__media"><img src="assets/img/printer-positron.jpg" alt="Positron v3.2" loading="lazy"></div>
           <div class="card__body"><h3>Positron v3.2</h3><p>Fits in a filament box — the first of our chaotic projects.</p><div class="btn-row"><a class="btn btn--sm" href="positron.html">Buy</a><a class="btn btn--sm btn--ghost" href="https://wiki.positron3d.com/Printers/Positron/" target="_blank" rel="noopener">Documentation</a></div></div>
@@ -256,11 +258,15 @@ printers_body = page_hero("Our Printers", "At Positron3D, we make printers fun. 
           <div class="card__media"><img src="assets/img/printer-prusawire.jpg" alt="Prusawire" loading="lazy"></div>
           <div class="card__body"><h3>Prusawire</h3><p>Our 2025 April Fools joke that grew into a real printer.</p><div class="btn-row"><a class="btn btn--sm" href="https://prusawire.positron3d.com/bom.html" target="_blank" rel="noopener">Get Parts</a><a class="btn btn--sm btn--ghost" href="https://prusawire.positron3d.com" target="_blank" rel="noopener">Documentation</a></div></div>
         </article>
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gluon-side.jpg" alt="Gluon extruder" loading="lazy"></div>
+          <div class="card__body"><h3>Gluon Extruder</h3><p>A tiny 6:1 extruder that hides its gears behind the motor.</p><a class="btn btn--sm" href="gluon.html">Details</a></div>
+        </article>
       </div>
     </div>
   </section>'''
-write("printers.html", page("printers", "Our Printers | Positron 3D",
-      "At Positron3D, we make printers fun. Explore the Positron, Proton, and Prusawire.", printers_body))
+write("printers.html", page("printers", "Our Projects | Positron 3D",
+      "At Positron3D, we make printers fun. Explore the Positron, Proton, Prusawire, and Gluon extruder.", printers_body))
 
 # ---------------------------------------------------------------- POSITRON
 positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a complete D.I.Y. kit. Pick a store near you, or print and source the parts yourself.", "card-printers.jpg") + '''
@@ -406,6 +412,103 @@ prusawire_body = page_hero("Prusawire", "Our 2025 April Fools joke that grew int
   </section>'''
 write("prusawire.html", page("prusawire", "Prusawire | Positron 3D",
       "The Prusawire — turn a Prusa MK3 or MK4 into a Voron-style printer. Parts list, print files, docs, and assembly manual.", prusawire_body))
+
+# ---------------------------------------------------------------- GLUON
+def _rows(rows):
+    return "\n            ".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+
+gluon_flow = [
+    ("Bambu Lab Translucent Pink PETG<small>280°C</small>", "23 mm³/s", "31 mm³/s"),
+    ("FormFutura ApolloX<small>280°C</small>", "22.1 mm³/s", "29.3 mm³/s"),
+    ("Polymaker PolyFlex TPU 95A<small>250°C</small>", "16.8 mm³/s", "34.2 mm³/s"),
+]
+gluon_cost = [
+    ("Laser-cut gear<small>Single-piece price</small>", "1", "$20"),
+    ("Motor<small>LDO 36 mm pancake, LDO-36STH20-1004AHG</small>", "1", "$20"),
+    ("Bearings<small>Pack of 10</small>", "5", "$15"),
+    ("Ruthex threaded inserts<small>M3 and M3S, 100 of each</small>", "4 + 3", "$20"),
+    ("M3x12 socket head screws<small>Pack of 50</small>", "4", "$5"),
+    ("M3x6 countersunk screws<small>Pack of 30</small>", "3", "$5"),
+    ("3x16 mm dowel pins<small>Pack of 100</small>", "2", "$7"),
+    ("Aluminum M3 washers, 6 mm OD<small>0.5 mm and 1 mm thick, 10 of each</small>", "2 + 3", "$10"),
+    ("Spring<small>10 mm long, 6 mm OD, 1.2 mm wire, pack of 10</small>", "1", "$4"),
+]
+gluon_body = page_hero("Gluon Extruder", "Small extruder. Big pull.", "feature-bg.jpg") + f'''
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="split__text">
+          <p class="eyebrow">The Gluon</p>
+          <h2>The gears hide behind the motor</h2>
+          <p>The Gluon is an ultra-compact planetary extruder, designed by Nomad for Positron 3D. The motor drives a ring gear from the inside, and the outside of that same ring grips the filament. One part does two jobs, which keeps it small and light enough for direct drive.</p>
+          <ul class="specs">
+            <li><b>Gear ratio</b> 6:1</li>
+            <li><b>Pulling force</b> About 32.6 N (3.33 kgf), theoretical</li>
+            <li><b>Width</b> 60 mm</li>
+            <li><b>Depth</b> 31.4 mm, back to motor</li>
+            <li><b>Height</b> 46 mm, or 54 mm with the mounting bracket</li>
+            <li><b>Status</b> Alpha prototype</li>
+          </ul>
+        </div>
+        <div class="split__media"><img src="assets/img/gluon-side.jpg" alt="Orange Gluon extruder with a black LDO pancake motor, showing the ring gear below the motor"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <h2 class="center">How Fast Does It Push?</h2>
+      <p class="lead center">Tested with a Rapido UHF and a 0.4 mm CHT nozzle.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Filament</th><th>Sustained</th><th>Peak*</th></tr></thead>
+          <tbody>
+            {_rows(gluon_flow)}
+          </tbody>
+        </table>
+      </div>
+      <p class="center" style="margin-top:16px;color:var(--muted)">* Over a 30 mm extrusion. Sustained is the flow it can hold indefinitely.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center" style="margin-bottom:46px">Up Close</h2>
+      <div class="grid grid--3">
+        <img src="assets/img/gluon-front.jpg" alt="Gluon extruder from the front, with its spring-loaded idler on the left" style="border-radius:16px" loading="lazy">
+        <img src="assets/img/gluon-toolhead-1.jpg" alt="Gluon on an orange toolhead with a short hotend" style="border-radius:16px" loading="lazy">
+        <img src="assets/img/gluon-toolhead-2.jpg" alt="Gluon on an orange toolhead with a long high-flow hotend" style="border-radius:16px" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <h2 class="center">What It Costs to Build</h2>
+      <p class="lead center">About $106 if you buy every pack. You'll have plenty of hardware left over.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Part</th><th>You need</th><th>Price</th></tr></thead>
+          <tbody>
+            {_rows(gluon_cost)}
+          </tbody>
+          <tfoot><tr><td>Total</td><td></td><td>$106</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="center" style="margin-top:16px;color:var(--muted)">Approximate, with prices rounded up.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2>Want to Help Build It?</h2>
+      <p class="lead">The CAD is open for you to remix, for non-commercial use. It's still an alpha, so please don't sell kits.</p>
+      <div class="btn-row btn-row--center"><a class="btn" href="https://github.com/Positron3D/Gluon-Extruder" target="_blank" rel="noopener">Get the Files</a><a class="btn btn--ghost" href="https://discord.gg/positron" target="_blank" rel="noopener">Join the Discord</a></div>
+    </div>
+  </section>'''
+write("gluon.html", page("gluon", "Gluon Extruder | Positron 3D",
+      "The Gluon — an ultra-compact 6:1 planetary extruder. Specs, flow tests, and build cost.", gluon_body))
 
 # ---------------------------------------------------------------- DOCUMENTATION
 docs_body = page_hero("Documentation", "Pick your printer. Guides, manuals, and source files for each one.", "feature-bg.jpg") + '''

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gluon Extruder | Positron 3D</title>
+  <meta name="description" content="The Gluon — an ultra-compact 6:1 planetary extruder. Specs, flow tests, and build cost.">
+  <meta property="og:title" content="Gluon Extruder | Positron 3D">
+  <meta property="og:description" content="The Gluon — an ultra-compact 6:1 planetary extruder. Specs, flow tests, and build cost.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/img/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__brand" href="index.html"><img src="assets/img/logo.svg" alt="Positron 3D"></a>
+        <ul class="nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li class="nav__item dropdown"><a href="printers.html" aria-haspopup="true" aria-current="page">Our Projects ▾</a><ul class="dropdown__menu"><li><a href="positron.html">Positron</a></li><li><a href="proton.html">Proton</a></li><li><a href="prusawire.html">Prusawire</a></li><li><a href="gluon.html">Gluon Extruder</a></li></ul></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="https://nomadsgalaxy-shop.fourthwall.com" target="_blank" rel="noopener">Merch</a></li>
+          <li><a href="credits.html">Credits</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav__social">
+          <a href="https://bsky.app/profile/positron3d.com" target="_blank" rel="noopener" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5.7 3.3C8.2 5.2 10.9 9 12 11c1.1-2 3.8-5.8 6.3-7.7 1.8-1.4 4.7-2.4 4.7.9 0 .7-.4 5.5-.6 6.3-.7 2.6-3.4 3.3-5.7 2.9 4.1.7 5.1 3 2.9 5.3-4.3 4.4-6.1-1.1-6.6-2.5-.1-.3-.2-.4-.2-.3-.1-.1-.1 0-.2.3-.5 1.4-2.3 6.9-6.6 2.5-2.2-2.3-1.2-4.6 2.9-5.3-2.3.4-5-.3-5.7-2.9C2.7 9.8 2.3 5 2.3 4.2c0-3.3 2.9-2.3 4.7-.9z"/></svg></a>
+          <a href="https://github.com/Positron3D" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.3v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+        </div>
+        <div class="nav__cta"><a class="btn btn--sm" href="contact.html">About / Contact</a></div>
+        <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero__bg" style="background-image:url('assets/img/feature-bg.jpg')"></div>
+    <div class="container">
+      <h1>Gluon Extruder</h1>
+      <p class="lead center">Small extruder. Big pull.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="split__text">
+          <p class="eyebrow">The Gluon</p>
+          <h2>The gears hide behind the motor</h2>
+          <p>The Gluon is an ultra-compact planetary extruder, designed by Nomad for Positron 3D. The motor drives a ring gear from the inside, and the outside of that same ring grips the filament. One part does two jobs, which keeps it small and light enough for direct drive.</p>
+          <ul class="specs">
+            <li><b>Gear ratio</b> 6:1</li>
+            <li><b>Pulling force</b> About 32.6 N (3.33 kgf), theoretical</li>
+            <li><b>Width</b> 60 mm</li>
+            <li><b>Depth</b> 31.4 mm, back to motor</li>
+            <li><b>Height</b> 46 mm, or 54 mm with the mounting bracket</li>
+            <li><b>Status</b> Alpha prototype</li>
+          </ul>
+        </div>
+        <div class="split__media"><img src="assets/img/gluon-side.jpg" alt="Orange Gluon extruder with a black LDO pancake motor, showing the ring gear below the motor"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <h2 class="center">How Fast Does It Push?</h2>
+      <p class="lead center">Tested with a Rapido UHF and a 0.4 mm CHT nozzle.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Filament</th><th>Sustained</th><th>Peak*</th></tr></thead>
+          <tbody>
+            <tr><td>Bambu Lab Translucent Pink PETG<small>280°C</small></td><td>23 mm³/s</td><td>31 mm³/s</td></tr>
+            <tr><td>FormFutura ApolloX<small>280°C</small></td><td>22.1 mm³/s</td><td>29.3 mm³/s</td></tr>
+            <tr><td>Polymaker PolyFlex TPU 95A<small>250°C</small></td><td>16.8 mm³/s</td><td>34.2 mm³/s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="center" style="margin-top:16px;color:var(--muted)">* Over a 30 mm extrusion. Sustained is the flow it can hold indefinitely.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center" style="margin-bottom:46px">Up Close</h2>
+      <div class="grid grid--3">
+        <img src="assets/img/gluon-front.jpg" alt="Gluon extruder from the front, with its spring-loaded idler on the left" style="border-radius:16px" loading="lazy">
+        <img src="assets/img/gluon-toolhead-1.jpg" alt="Gluon on an orange toolhead with a short hotend" style="border-radius:16px" loading="lazy">
+        <img src="assets/img/gluon-toolhead-2.jpg" alt="Gluon on an orange toolhead with a long high-flow hotend" style="border-radius:16px" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <h2 class="center">What It Costs to Build</h2>
+      <p class="lead center">About $106 if you buy every pack. You'll have plenty of hardware left over.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Part</th><th>You need</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Laser-cut gear<small>Single-piece price</small></td><td>1</td><td>$20</td></tr>
+            <tr><td>Motor<small>LDO 36 mm pancake, LDO-36STH20-1004AHG</small></td><td>1</td><td>$20</td></tr>
+            <tr><td>Bearings<small>Pack of 10</small></td><td>5</td><td>$15</td></tr>
+            <tr><td>Ruthex threaded inserts<small>M3 and M3S, 100 of each</small></td><td>4 + 3</td><td>$20</td></tr>
+            <tr><td>M3x12 socket head screws<small>Pack of 50</small></td><td>4</td><td>$5</td></tr>
+            <tr><td>M3x6 countersunk screws<small>Pack of 30</small></td><td>3</td><td>$5</td></tr>
+            <tr><td>3x16 mm dowel pins<small>Pack of 100</small></td><td>2</td><td>$7</td></tr>
+            <tr><td>Aluminum M3 washers, 6 mm OD<small>0.5 mm and 1 mm thick, 10 of each</small></td><td>2 + 3</td><td>$10</td></tr>
+            <tr><td>Spring<small>10 mm long, 6 mm OD, 1.2 mm wire, pack of 10</small></td><td>1</td><td>$4</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td></td><td>$106</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="center" style="margin-top:16px;color:var(--muted)">Approximate, with prices rounded up.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2>Want to Help Build It?</h2>
+      <p class="lead">The CAD is open for you to remix, for non-commercial use. It's still an alpha, so please don't sell kits.</p>
+      <div class="btn-row btn-row--center"><a class="btn" href="https://github.com/Positron3D/Gluon-Extruder" target="_blank" rel="noopener">Get the Files</a><a class="btn btn--ghost" href="https://discord.gg/positron" target="_blank" rel="noopener">Join the Discord</a></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand" style="max-width:280px">
+          <img src="assets/img/logo.svg" alt="Positron 3D">
+          <p>Compact, portable, capable. The ultimate open-source portable 3D printer.</p>
+          <p>📍 Philadelphia, PA</p>
+        </div>
+        <div class="footer-col">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="positron.html">Positron</a></li>
+            <li><a href="proton.html">Proton</a></li>
+            <li><a href="prusawire.html">Prusawire</a></li>
+            <li><a href="gluon.html">Gluon Extruder</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="documentation.html">Documentation</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="credits.html">Credits</a></li>
+            <li><a href="https://www.printables.com/@Positron3D_4402425" target="_blank" rel="noopener">Printables</a></li>
+            <li><a href="https://nomadsgalaxy-shop.fourthwall.com" target="_blank" rel="noopener">Merch</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <div class="footer-social">
+            <a href="https://discord.gg/positron" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 -28.5 256 256" width="18" height="18" preserveAspectRatio="xMidYMid"><path fill="currentColor" fill-rule="nonzero" d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z"/></svg></a>
+            <a href="https://bsky.app/profile/positron3d.com" target="_blank" rel="noopener" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5.7 3.3C8.2 5.2 10.9 9 12 11c1.1-2 3.8-5.8 6.3-7.7 1.8-1.4 4.7-2.4 4.7.9 0 .7-.4 5.5-.6 6.3-.7 2.6-3.4 3.3-5.7 2.9 4.1.7 5.1 3 2.9 5.3-4.3 4.4-6.1-1.1-6.6-2.5-.1-.3-.2-.4-.2-.3-.1-.1-.1 0-.2.3-.5 1.4-2.3 6.9-6.6 2.5-2.2-2.3-1.2-4.6 2.9-5.3-2.3.4-5-.3-5.7-2.9C2.7 9.8 2.3 5 2.3 4.2c0-3.3 2.9-2.3 4.7-.9z"/></svg></a>
+            <a href="https://github.com/Positron3D" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.3v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+          </div>
+          <p style="margin-top:16px"><a class="btn btn--sm" href="https://www.paypal.com/donate/?hosted_button_id=P3WHJNXLBCJDA" target="_blank" rel="noopener">♥ Donate</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Positron3D Design Group</span>
+        <span>Open source · Built by the community</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

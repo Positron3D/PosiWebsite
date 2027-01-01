@@ -11,12 +11,14 @@ Newest first. One entry per styling or process call, with the reason.
 
 ## 2026-12-31: Site cleanup
 
-- **Documentation is split by printer.** The Documentation page has separate Positron and Prusawire sections, and those two cards on Our Printers get a Documentation button (`.btn-row`), so nobody mixes up the two sets of docs. Proton gets none because it has none.
+- **Gluon Extruder page added** (`gluon.html`): specs, flow tests and build cost from the team's own numbers and photos. Our Projects is now a 2 x 2 grid. New `.table` style for data tables.
+- **"Our Printers" is now "Our Projects"** in the nav, page, homepage and footer. The address stays `printers.html`, so old links work.
+- **Documentation is split by printer.** The Documentation page has separate Positron and Prusawire sections, and those two cards on Our Projects get a Documentation button (`.btn-row`), so nobody mixes up the two sets of docs. Proton gets none because it has none.
 - **Proton is a tech demo.** It isn't going into production, so the "beta in 2026" status is gone.
 - **Credits:** shorter thank-yous in card grids, plus the shared partner grid. The unused `.thanks-block` style is removed.
 - **Printables** is linked from the footer and the Documentation page.
 - **Gallery photos over 2200 px were resized**, and two PNG photos became JPEGs, to speed up the page. No other edits.
-- **`positron.html` is the store page.** Kits come first, then parts, then the pitch. Each store is a full-width `.store` button (replaces `.retailer`). On Our Printers, Positron's button is Buy and Prusawire's is Get Parts (its parts list). Proton keeps Details because it isn't for sale.
+- **`positron.html` is the store page.** Kits come first, then parts, then the pitch. Each store is a full-width `.store` button (replaces `.retailer`). On Our Projects, Positron's button is Buy and Prusawire's is Get Parts (its parts list). Proton keeps Details because it isn't for sale.
 - **3DJake removed** from the retailers: its page says the shop no longer sells the kit.
 
 ## 2026-11-05: 3DPrintTopia photo under the partner grid
