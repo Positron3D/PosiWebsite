@@ -82,6 +82,7 @@ def footer(extra_scripts=""):
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="credits.html">Credits</a></li>
+            <li><a href="https://www.printables.com/@Positron3D_4402425" target="_blank" rel="noopener">Printables</a></li>
             <li><a href="https://nomadsgalaxy-shop.fourthwall.com" target="_blank" rel="noopener">Merch</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -143,6 +144,18 @@ def write(name, html):
         f.write(html)
     io.write("wrote %s (%d bytes)\n" % (name, len(html)))
 
+# ---------------------------------------------------------------- PARTNERS
+# One grid, shared by the homepage and Credits.
+PARTNER_GRID = '''      <div class="logos">
+        <a class="logo-card" href="https://ldomotion.com" target="_blank" rel="noopener"><div class="logo-card__chip" style="--chip-bg:#35669a;padding:16px 8px"><img src="assets/img/partner-ldo.webp" alt="LDO Motors"></div><h3>LDO Motors</h3></a>
+        <a class="logo-card" href="https://sendcutsend.com" target="_blank" rel="noopener"><div class="logo-card__chip" style="--chip-bg:#cc2127;padding:8px"><img src="assets/img/partner-sendcutsend.png" alt="SendCutSend"></div><h3>SendCutSend</h3></a>
+        <a class="logo-card" href="https://siraya.tech/?sca_ref=10844692.cJs7XSw1FJ" target="_blank" rel="noopener"><div class="logo-card__chip"><img src="assets/img/partner-siraya.png" alt="Siraya Tech"></div><h3>Siraya Tech - Filaments and Resins</h3></a>
+        <a class="logo-card" href="https://shop.eibos3d.com/" target="_blank" rel="noopener"><div class="logo-card__chip" style="--chip-bg:#fff"><img src="assets/img/partner-eibos.webp" alt="Eibos 3D"></div><h3>EIBOS3D - Filament Dryers</h3></a>
+        <a class="logo-card" href="https://numakers.com/Positron3d" target="_blank" rel="noopener"><div class="logo-card__chip"><img src="assets/img/partner-numakers.webp" alt="Numakers"></div><h3>Numakers - Filaments</h3></a>
+        <a class="logo-card" href="https://kb-3d.com/store/affiliatepage/2143-kb3d-x-nomad.html?affp=22155" target="_blank" rel="noopener"><div class="logo-card__chip"><img src="assets/img/partner-kb3d.svg" alt="KB3D"></div><h3>KB3D - Positron Kits and Posi-Wrap</h3></a>
+      </div>
+'''
+
 # ---------------------------------------------------------------- HOME
 home_body = '''  <section class="hero">
     <div class="hero__bg" style="background-image:url('assets/img/hero.jpg')"></div>
@@ -162,16 +175,7 @@ home_body = '''  <section class="hero">
       <h2 class="center">Official Project Partners</h2>
       <p class="lead center" style="margin-bottom:46px">The makers and manufacturers who help bring Positron to life.</p>
       <!-- Partner chips: match each chip to its logo (--chip-bg) and trim logo padding. See the "partners / logos" note in assets/css/style.css. -->
-      <div class="logos">
-        <a class="logo-card" href="https://ldomotion.com" target="_blank" rel="noopener"><div class="logo-card__chip" style="--chip-bg:#35669a;padding:16px 8px"><img src="assets/img/partner-ldo.webp" alt="LDO Motors"></div><h3>LDO Motors</h3></a>
-        <a class="logo-card" href="https://sendcutsend.com" target="_blank" rel="noopener"><div class="logo-card__chip" style="--chip-bg:#cc2127;padding:8px"><img src="assets/img/partner-sendcutsend.png" alt="SendCutSend"></div><h3>SendCutSend</h3></a>
-        <a class="logo-card" href="https://siraya.tech/?sca_ref=10844692.cJs7XSw1FJ" target="_blank" rel="noopener"><div class="logo-card__chip"><img src="assets/img/partner-siraya.png" alt="Siraya Tech"></div><h3>Siraya Tech - Filaments and Resins</h3></a>
-        <a class="logo-card" href="https://www.prusa3d.com/#a_aid=nomad&a_bid=11110002" target="_blank" rel="noopener"><div class="logo-card__chip" style="--chip-bg:#fd5000"><img src="assets/img/partner-prusa.png" alt="Prusa Research"></div><h3>Prusa Research</h3></a>
-        <a class="logo-card" href="https://shop.eibos3d.com/" target="_blank" rel="noopener"><div class="logo-card__chip" style="--chip-bg:#fff"><img src="assets/img/partner-eibos.webp" alt="Eibos 3D"></div><h3>EIBOS3D - Filament Dryers</h3></a>
-        <a class="logo-card" href="https://numakers.com/Positron3d" target="_blank" rel="noopener"><div class="logo-card__chip"><img src="assets/img/partner-numakers.webp" alt="Numakers"></div><h3>Numakers - Filaments</h3></a>
-        <a class="logo-card" href="https://kb-3d.com/store/affiliatepage/2143-kb3d-x-nomad.html?affp=22155" target="_blank" rel="noopener"><div class="logo-card__chip"><img src="assets/img/partner-kb3d.svg" alt="KB3D"></div><h3>KB3D - Positron Kits and Posi-Wrap</h3></a>
-      </div>
-      <img class="section-photo" src="assets/img/3dprinttopia-sponsors.jpg" alt="Two Positron printers on a table at 3DPrintTopia, with partner plates, including EIBOS and SendCutSend, in front of them" width="2000" height="1333" loading="lazy">
+''' + PARTNER_GRID + '''      <img class="section-photo" src="assets/img/3dprinttopia-sponsors.jpg" alt="Two Positron printers on a table at 3DPrintTopia, with partner plates, including EIBOS and SendCutSend, in front of them" width="2000" height="1333" loading="lazy">
     </div>
   </section>
 
@@ -180,7 +184,7 @@ home_body = '''  <section class="hero">
       <div class="grid grid--3">
         <article class="card">
           <div class="card__media"><img src="assets/img/card-printers.jpg" alt="Positron printer" loading="lazy"></div>
-          <div class="card__body"><h3>Our Printers</h3><p>Build your own Positron, Proton, and more chaotic projects.</p><a class="btn btn--sm" href="printers.html">More Details</a></div>
+          <div class="card__body"><h3>Our Printers</h3><p>Meet the Positron, Prusawire, and more chaotic projects.</p><a class="btn btn--sm" href="printers.html">More Details</a></div>
         </article>
         <article class="card">
           <div class="card__media"><img src="assets/img/community-1.jpg" alt="Building a Positron kit" loading="lazy"></div>
@@ -223,7 +227,7 @@ home_body = '''  <section class="hero">
           <p>The Positron Printer has been nominated for the 3D Printing Industry Awards — Best Desktop FFF 3D Printer of the Year. Here's why:</p>
           <div class="grid" style="gap:22px;margin-top:24px">
             <div class="feature"><div class="feature__icon">⚙️</div><div><h4>Fast &amp; Reliable</h4><p>Using high-quality hardware and a lightweight toolhead, the Positron pushes plastic at up to 30 mm³/s with its high-flow hotend.</p></div></div>
-            <div class="feature"><div class="feature__icon">📦</div><div><h4>Compact</h4><p>The Positron sports the largest printer-size-to-print-volume ratio of any printer on the market — perfect for tight spaces, or packing in as many as possible.</p></div></div>
+            <div class="feature"><div class="feature__icon">📦</div><div><h4>Compact</h4><p>The Positron sports the largest print-volume-to-printer-size ratio of any printer on the market — perfect for tight spaces, or packing in as many as possible.</p></div></div>
             <div class="feature"><div class="feature__icon">🔧</div><div><h4>Easily Repairable</h4><p>Most components are accessible within just a few screws, so almost any part can be replaced or repaired as needed.</p></div></div>
           </div>
         </div>
@@ -242,15 +246,15 @@ printers_body = page_hero("Our Printers", "At Positron3D, we make printers fun. 
       <div class="grid grid--3">
         <article class="card">
           <div class="card__media"><img src="assets/img/printer-positron.jpg" alt="Positron v3.2" loading="lazy"></div>
-          <div class="card__body"><h3>Positron v3.2</h3><p>Fits in a filament box — the first of our chaotic projects.</p><a class="btn btn--sm" href="positron.html">Details</a></div>
+          <div class="card__body"><h3>Positron v3.2</h3><p>Fits in a filament box — the first of our chaotic projects.</p><div class="btn-row"><a class="btn btn--sm" href="positron.html">Buy</a><a class="btn btn--sm btn--ghost" href="https://wiki.positron3d.com/Printers/Positron/" target="_blank" rel="noopener">Documentation</a></div></div>
         </article>
         <article class="card">
           <div class="card__media"><img src="assets/img/printer-proton.jpg" alt="Proton" loading="lazy"></div>
-          <div class="card__body"><h3>Proton</h3><p>Aka the Anti-Proton — this is the Positron's big brother.</p><a class="btn btn--sm" href="proton.html">Details</a></div>
+          <div class="card__body"><h3>Proton</h3><p>Aka the Anti-Proton — our tech demo of how big a Positron can go.</p><a class="btn btn--sm" href="proton.html">Details</a></div>
         </article>
         <article class="card">
           <div class="card__media"><img src="assets/img/printer-prusawire.jpg" alt="Prusawire" loading="lazy"></div>
-          <div class="card__body"><h3>Prusawire</h3><p>Our 2025 April Fools joke, made right by Ella Fox.</p><a class="btn btn--sm" href="prusawire.html">Details</a></div>
+          <div class="card__body"><h3>Prusawire</h3><p>Our 2025 April Fools joke that grew into a real printer.</p><div class="btn-row"><a class="btn btn--sm" href="https://prusawire.positron3d.com/bom.html" target="_blank" rel="noopener">Get Parts</a><a class="btn btn--sm btn--ghost" href="https://prusawire.positron3d.com" target="_blank" rel="noopener">Documentation</a></div></div>
         </article>
       </div>
     </div>
@@ -259,71 +263,78 @@ write("printers.html", page("printers", "Our Printers | Positron 3D",
       "At Positron3D, we make printers fun. Explore the Positron, Proton, and Prusawire.", printers_body))
 
 # ---------------------------------------------------------------- POSITRON
-positron_body = page_hero("Positron v3.2", "Available as a full D.I.Y. kit, with pre-assembled units potentially coming in the future. Below you'll find where to get kits, parts, and legacy items for the V3.2 and V3.", "card-printers.jpg") + '''
+positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a complete D.I.Y. kit. Pick a store near you, or print and source the parts yourself.", "card-printers.jpg") + '''
 
   <section class="section">
     <div class="container">
-      <div class="grid grid--3">
-        <div class="feature feature--center"><div class="feature__icon">✈️</div><div><h4>Portable</h4><p>Passed through over 50 airports, the Positron adheres to FAA regulations and counts as a personal item on most airlines. #DontPrintOnPlanes</p></div></div>
-        <div class="feature feature--center"><div class="feature__icon">💎</div><div><h4>High Quality</h4><p>Positron kits are made of high-quality machined parts, ensuring they survive the travel.</p></div></div>
-        <div class="feature feature--center"><div class="feature__icon">🔓</div><div><h4>Open Source</h4><p>Completely open source — customize the printer however you see fit to better suit your needs. Make it your own.</p></div></div>
+      <h2 class="center">Buy a Kit</h2>
+      <p class="lead center" style="margin-bottom:46px">Kits sell out, so check more than one store.</p>
+      <div class="grid grid--4">
+        <div class="region-block"><h3>USA / Canada</h3>
+          <a class="store" href="https://collabs.shop/tzhpj4" target="_blank" rel="noopener"><b>West 3D *</b><span class="loc"></span></a>
+          <a class="store" href="https://www.fabreeko.com/products/positron-v3-2-3d-printer-kit-by-ldo" target="_blank" rel="noopener"><b>Fabreeko</b><span class="loc">Florida</span></a>
+          <a class="store" href="https://kb-3d.com/store/positron/1154-ldo-positron-v32-3d-printer-build-kit-1714355343710.html?affp=22155" target="_blank" rel="noopener"><b>KB3D *</b><span class="loc">Ohio</span></a>
+          <a class="store" href="https://www.matterhackers.com/store/l/ldo-positron-3d-printer-kit/sk/MVXG5G0R" target="_blank" rel="noopener"><b>MatterHackers</b><span class="loc">PA / CA</span></a>
+        </div>
+        <div class="region-block"><h3>UK</h3>
+          <a class="store" href="https://www.desktopmachineshop.com/shop/ldo-positron-v3-2-90" target="_blank" rel="noopener"><b>DMS</b><span class="loc"></span></a>
+          <a class="store" href="https://www.onetwo3d.co.uk/product/ldo-positron-3-2-diy-kit/" target="_blank" rel="noopener"><b>OneTwo3D</b><span class="loc"></span></a>
+        </div>
+        <div class="region-block"><h3>EU / Israel</h3>
+          <a class="store" href="https://levendigs.com/products/pre-order-ldo-positron-v3-2-kit-ldo-motors" target="_blank" rel="noopener"><b>Levendigs</b><span class="loc">Netherlands</span></a>
+          <a class="store" href="https://en.ravmeimad.shop/product-page/ldo-positron-v3-2-diy-kit" target="_blank" rel="noopener"><b>Ravmeimad</b><span class="loc">Israel</span></a>
+        </div>
+        <div class="region-block"><h3>Australia</h3>
+          <a class="store" href="https://store.dremc.com.au/products/ldo-positron-v3-2-diy-kit" target="_blank" rel="noopener"><b>DREMC</b><span class="loc">Brisbane</span></a>
+        </div>
       </div>
+      <p class="center" style="margin-top:30px">No store near you? <a href="https://ldomotion.com/resellers" target="_blank" rel="noopener">See all LDO resellers →</a></p>
     </div>
   </section>
 
   <section class="section section--alt">
     <div class="container">
-      <h2 class="center">Positron v3.2 Kits</h2>
-      <p class="lead center" style="margin-bottom:46px">Get the latest Positron revision in an all-in-one D.I.Y. kit with the highest-quality parts. <span style="color:var(--muted)">* uses an affiliate link to help support the Positron Project.</span></p>
+      <h2 class="center">Parts</h2>
+      <p class="lead center" style="margin-bottom:46px">Most kits don't include the 3D-printed parts. Buy a set, or print your own.</p>
       <div class="grid grid--3">
-        <div class="region-block"><h3>USA / Canada</h3>
-          <div class="retailer"><a href="https://collabs.shop/tzhpj4" target="_blank" rel="noopener">West 3D *</a></div>
-          <div class="retailer"><a href="https://www.fabreeko.com/products/positron-v3-2-3d-printer-kit-by-ldo" target="_blank" rel="noopener">Fabreeko</a> <span class="loc">FL</span></div>
-          <div class="retailer"><a href="https://kb-3d.com/store/positron/1154-ldo-positron-v32-3d-printer-build-kit-1714355343710.html?affp=22155" target="_blank" rel="noopener">KB3D *</a> <span class="loc">OH</span></div>
-          <div class="retailer"><a href="https://www.matterhackers.com/store/l/ldo-positron-3d-printer-kit/sk/MVXG5G0R" target="_blank" rel="noopener">MatterHackers</a> <span class="loc">PA / CA</span></div>
+        <div class="region-block"><h3>Printed Parts</h3>
+          <p>Ready-made sets, produced by Positron 3D.</p>
+          <a class="store" href="https://collabs.shop/lk3cdn" target="_blank" rel="noopener"><b>West 3D *</b><span class="loc">USA</span></a>
+          <a class="store" href="https://www.fabreeko.com/products/printed-parts-for-positron-v3-2-3d-printer-ldo-kit" target="_blank" rel="noopener"><b>Fabreeko</b><span class="loc">Florida</span></a>
+          <a class="store" href="https://kb-3d.com/store/positron/1147-8341-printed-parts-kit-for-positron-v32-multiple-colors-1714569690334.html?affp=22155" target="_blank" rel="noopener"><b>KB3D *</b><span class="loc">Ohio</span></a>
         </div>
-        <div class="region-block"><h3>UK</h3>
-          <div class="retailer"><a href="https://www.desktopmachineshop.com/shop/ldo-positron-v3-2-90" target="_blank" rel="noopener">DMS</a></div>
-          <div class="retailer"><a href="https://www.onetwo3d.co.uk/product/ldo-positron-3-2-diy-kit/" target="_blank" rel="noopener">OneTwo3D</a></div>
+        <div class="region-block"><h3>Print Your Own</h3>
+          <p>Free files. Print most parts in ABS or ASA.</p>
+          <a class="store" href="https://www.printables.com/model/932474-positron-3d-parts" target="_blank" rel="noopener"><b>Printables</b><span class="loc">All parts</span></a>
+          <a class="store" href="https://github.com/Positron3D/Positron" target="_blank" rel="noopener"><b>GitHub</b><span class="loc">Newest files</span></a>
         </div>
-        <div class="region-block"><h3>EU</h3>
-          <div class="retailer"><a href="https://levendigs.com/products/pre-order-ldo-positron-v3-2-kit-ldo-motors" target="_blank" rel="noopener">Levendigs</a> <span class="loc">Netherlands</span></div>
-          <div class="retailer"><a href="https://www.3djake.uk/ldo-motors/positron-v32-kit" target="_blank" rel="noopener">3DJake</a> <span class="loc">Austria</span></div>
-          <div class="retailer"><a href="https://en.ravmeimad.shop/product-page/ldo-positron-v3-2-diy-kit" target="_blank" rel="noopener">Ravmeimad</a> <span class="loc">Israel</span></div>
-        </div>
-        <div class="region-block"><h3>AU</h3>
-          <div class="retailer"><a href="https://store.dremc.com.au/products/ldo-positron-v3-2-diy-kit" target="_blank" rel="noopener">DREMC</a></div>
+        <div class="region-block"><h3>Spare Parts</h3>
+          <p>Single parts for repairs and self-sourcing.</p>
+          <a class="store" href="https://kb-3d.com/store/affiliatepage/2143-kb3d-x-nomad.html?affp=22155" target="_blank" rel="noopener"><b>KB3D *</b><span class="loc">Ohio</span></a>
+          <a class="store" href="https://www.fabreeko.com/collections/positron-3d" target="_blank" rel="noopener"><b>Fabreeko</b><span class="loc">Florida</span></a>
+          <a class="store" href="https://levendigs.com/nl/collections/positron-kits-and-parts" target="_blank" rel="noopener"><b>Levendigs</b><span class="loc">Netherlands</span></a>
         </div>
       </div>
-      <p class="center" style="margin-top:30px">Don't see a retailer in your area? <a href="https://www.ldomotion.com/p/contact" target="_blank" rel="noopener">Check LDO's retailer site →</a></p>
+      <p class="center" style="margin-top:30px;color:var(--muted)">* Affiliate link. It helps support the Positron Project.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2 class="center">Positron v3.2 Parts</h2>
-      <p class="lead center" style="margin-bottom:46px">Get Positron v3.2 parts for self-sourcing, spares, or 3D-printed parts.</p>
-      <div class="grid grid--2">
-        <div class="region-block"><h3>USA — 3D Printed Parts</h3>
-          <p style="margin-bottom:14px">These parts are produced by Positron 3D.</p>
-          <div class="retailer"><a href="https://collabs.shop/lk3cdn" target="_blank" rel="noopener">West 3D *</a></div>
-          <div class="retailer"><a href="https://www.fabreeko.com/products/printed-parts-for-positron-v3-2-3d-printer-ldo-kit" target="_blank" rel="noopener">Fabreeko</a></div>
-          <div class="retailer"><a href="https://kb-3d.com/store/positron/1147-8341-printed-parts-kit-for-positron-v32-multiple-colors-1714569690334.html?affp=22155" target="_blank" rel="noopener">KB3D *</a></div>
-        </div>
-        <div class="region-block"><h3>Spare Parts</h3>
-          <p style="margin-bottom:14px">Other sites have spare parts, but these have direct links that make things easier.</p>
-          <div class="retailer"><a href="https://kb-3d.com/store/affiliatepage/2143-kb3d-x-nomad.html?affp=22155" target="_blank" rel="noopener">KB3D *</a> <span class="loc">Ohio</span></div>
-          <div class="retailer"><a href="https://www.fabreeko.com/collections/positron-3d" target="_blank" rel="noopener">Fabreeko</a> <span class="loc">Florida</span></div>
-          <div class="retailer"><a href="https://levendigs.com/nl/collections/positron-kits-and-parts" target="_blank" rel="noopener">Levendigs</a> <span class="loc">Netherlands</span></div>
-        </div>
+      <h2 class="center" style="margin-bottom:46px">Why a Positron?</h2>
+      <div class="grid grid--3">
+        <div class="feature feature--center"><div class="feature__icon">✈️</div><div><h4>Portable</h4><p>Passed through over 50 airports, the Positron adheres to FAA regulations and counts as a personal item on most airlines. #DontPrintOnPlanes</p></div></div>
+        <div class="feature feature--center"><div class="feature__icon">💎</div><div><h4>High Quality</h4><p>Positron kits are made of high-quality machined parts, ensuring they survive the travel.</p></div></div>
+        <div class="feature feature--center"><div class="feature__icon">🔓</div><div><h4>Open Source</h4><p>Completely open source — customize the printer however you see fit to better suit your needs. Make it your own.</p></div></div>
       </div>
+      <p class="center" style="margin-top:46px"><a class="btn" href="https://wiki.positron3d.com/Printers/Positron/" target="_blank" rel="noopener">Read the Documentation</a></p>
     </div>
   </section>
 
   <section class="section section--alt">
     <div class="container">
       <h2 class="center">Positron v3 Forks</h2>
-      <p class="lead center" style="margin-bottom:46px">Positron 3D no longer supports the v3 — here are some forks you can find.</p>
+      <p class="lead center" style="margin-bottom:46px">We no longer support the original v3, but these community forks carry it on.</p>
       <div class="grid grid--3">
         <article class="card"><div class="card__body"><h3>Positron LT</h3><p>The first Positron fork to make the original V3 more accessible. Many LT team members are now part of the Positron team.</p><a class="btn btn--sm" href="https://github.com/Audiotronix/Positron_LT" target="_blank" rel="noopener">Details</a></div></article>
         <article class="card"><div class="card__body"><h3>JourneyMaker</h3><p>One of the first Positron V3 forks with machined parts available.</p><a class="btn btn--sm" href="https://github.com/mcfazio2001/JourneyMaker-Positron" target="_blank" rel="noopener">Details</a></div></article>
@@ -331,7 +342,7 @@ positron_body = page_hero("Positron v3.2", "Available as a full D.I.Y. kit, with
       </div>
     </div>
   </section>'''
-write("positron.html", page("positron", "Positron v3.2 | Positron 3D",
+write("positron.html", page("positron", "Buy a Positron v3.2 | Positron 3D",
       "The Positron v3.2 portable 3D printer — D.I.Y. kits, parts, and forks. Find where to buy worldwide.", positron_body))
 
 # ---------------------------------------------------------------- PROTON
@@ -343,13 +354,14 @@ proton_body = page_hero("Proton", "Me Me Big Boi.", "printer-proton.jpg") + '''
         <div class="split__text">
           <p class="eyebrow">The Proton</p>
           <h2>It's a larger Positron</h2>
-          <p>TL;DR — the Proton (aka Anti-Proton) is the Positron's big brother, scaled up for bigger prints while keeping the same chaotic spirit.</p>
+          <p>TL;DR — the Proton (aka Anti-Proton) is the Positron's big brother. We built it to see how big we could go with the design, and the answer was: pretty big.</p>
+          <p>It's a tech demo, so it won't be going into production. There are no kits, and none are planned.</p>
           <ul class="specs">
             <li><b>Build Volume</b> 300 × 260 × 260 mm</li>
-            <li><b>Status</b> Beta coming sometime in 2026</li>
+            <li><b>Status</b> Tech demo, not going into production</li>
           </ul>
-          <p style="margin-top:20px">Join our <a href="https://discord.gg/positron" target="_blank" rel="noopener">Discord community</a> to follow along with development.</p>
-          <a class="btn" href="https://discord.gg/positron" target="_blank" rel="noopener">Follow Development</a>
+          <p style="margin-top:20px">Want one you can actually build? That's the Positron.</p>
+          <a class="btn" href="positron.html">See the Positron</a>
         </div>
         <div class="split__media"><img src="assets/img/proton-1.jpg" alt="Proton printer"></div>
       </div>
@@ -365,17 +377,20 @@ proton_body = page_hero("Proton", "Me Me Big Boi.", "printer-proton.jpg") + '''
     </div>
   </section>'''
 write("proton.html", page("proton", "Proton | Positron 3D",
-      "The Proton — the Positron's big brother. 300×260×260mm build volume, beta coming in 2026.", proton_body))
+      "The Proton — the Positron's big brother. A 300×260×260mm tech demo, not going into production.", proton_body))
 
 # ---------------------------------------------------------------- PRUSAWIRE
-prusawire_body = page_hero("Prusawire", "Our 2025 April Fools joke, made right by Ella Fox.", "printer-prusawire.jpg") + '''
+prusawire_body = page_hero("Prusawire", "Our 2025 April Fools joke that grew into a real printer.", "printer-prusawire.jpg") + '''
 
   <section class="section">
     <div class="container">
       <div class="grid grid--3">
-        <article class="card"><div class="card__body"><h3>Prusawire Documentation</h3><p>In-depth documentation on the Prusawire.</p><a class="btn btn--sm" href="https://prusawire.positron3d.com" target="_blank" rel="noopener">More Details</a></div></article>
-        <article class="card"><div class="card__body"><h3>Prusawire GitHub</h3><p>The home of our source files. Find mods, printable parts, and more.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Prusawire" target="_blank" rel="noopener">More Details</a></div></article>
-        <article class="card"><div class="card__body"><h3>Assembly Manual</h3><p>Coming soon — check back for the full build guide.</p><span class="btn btn--sm btn--ghost">Coming Soon</span></div></article>
+        <article class="card"><div class="card__body"><h3>Parts List</h3><p>Everything you need to buy for the 2026.R1 build.</p><a class="btn btn--sm" href="https://prusawire.positron3d.com/bom.html" target="_blank" rel="noopener">Get Parts</a></div></article>
+        <article class="card"><div class="card__body"><h3>Printables</h3><p>Print files for the 2026.R1 release. Post your make when you finish.</p><a class="btn btn--sm" href="https://www.printables.com/model/1788294-prusawire-2026r1" target="_blank" rel="noopener">Get the Files</a></div></article>
+        <article class="card"><div class="card__body"><h3>Assembly Manual</h3><p>The full 2026.R1 build guide, as a PDF.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Prusawire/blob/main/Manuals/Prusawire_2026.R1_Assembly_Manual.pdf" target="_blank" rel="noopener">Open the Manual</a></div></article>
+        <article class="card"><div class="card__body"><h3>Documentation</h3><p>Belts, software, tuning, and the FAQ.</p><a class="btn btn--sm" href="https://prusawire.positron3d.com" target="_blank" rel="noopener">Open the Docs</a></div></article>
+        <article class="card"><div class="card__body"><h3>Configurator</h3><p>Pick your options, see the printer, and download your STLs.</p><a class="btn btn--sm" href="https://configurator.positron3d.com" target="_blank" rel="noopener">Plan Your Build</a></div></article>
+        <article class="card"><div class="card__body"><h3>GitHub</h3><p>All the source files, plus the changelog.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Prusawire" target="_blank" rel="noopener">See the Files</a></div></article>
       </div>
     </div>
   </section>
@@ -386,25 +401,48 @@ prusawire_body = page_hero("Prusawire", "Our 2025 April Fools joke, made right b
         <img src="assets/img/prusawire-1.jpg" alt="Prusawire update" style="border-radius:16px">
         <img src="assets/img/prusawire-2.jpg" alt="Prusawire rendering" style="border-radius:16px">
       </div>
+      <p class="center" style="margin-top:30px;color:var(--muted)">Early development, through Beta 1, was led by Ella Fox.</p>
     </div>
   </section>'''
 write("prusawire.html", page("prusawire", "Prusawire | Positron 3D",
-      "The Prusawire — our 2025 April Fools joke, made right by Ella Fox. Docs, GitHub, and assembly manual.", prusawire_body))
+      "The Prusawire — turn a Prusa MK3 or MK4 into a Voron-style printer. Parts list, print files, docs, and assembly manual.", prusawire_body))
 
 # ---------------------------------------------------------------- DOCUMENTATION
-docs_body = page_hero("Documentation", "Got the kit? Time to build. Everything you need to assemble, troubleshoot, and mod your Positron.", "feature-bg.jpg") + '''
+docs_body = page_hero("Documentation", "Pick your printer. Guides, manuals, and source files for each one.", "feature-bg.jpg") + '''
 
   <section class="section">
     <div class="container">
+      <h2 class="center">Positron</h2>
+      <p class="lead center" style="margin-bottom:46px">Got the kit? Time to build.</p>
       <div class="grid grid--3">
-        <article class="card"><div class="card__body"><h3>Positron Wiki</h3><p>A curated resource of information for the Positron printer — instructions, guides, and troubleshooting steps.</p><a class="btn btn--sm" href="https://wiki.positron3d.com" target="_blank" rel="noopener">More Details</a></div></article>
-        <article class="card"><div class="card__body"><h3>Positron GitHub</h3><p>The home of our source files. Find mods, printable parts, and more.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Positron" target="_blank" rel="noopener">More Details</a></div></article>
-        <article class="card"><div class="card__body"><h3>LDO Guide</h3><p>The best resource for building your Positron V3.2 kit. Follow this guide, then check the Wiki for additional info.</p><a class="btn btn--sm" href="https://www.ldomotion.com/p/assembly/Positron-V32" target="_blank" rel="noopener">More Details</a></div></article>
+        <article class="card"><div class="card__body"><h3>Positron Wiki</h3><p>Setup, maintenance, troubleshooting, and how it all works.</p><a class="btn btn--sm" href="https://wiki.positron3d.com/Printers/Positron/" target="_blank" rel="noopener">Open the Wiki</a></div></article>
+        <article class="card"><div class="card__body"><h3>LDO Assembly Guide</h3><p>The step-by-step guide for building your V3.2 kit.</p><a class="btn btn--sm" href="https://ldomotion.com/p/assembly/Positron-V32" target="_blank" rel="noopener">Open the Guide</a></div></article>
+        <article class="card"><div class="card__body"><h3>Positron GitHub</h3><p>Source files, printable parts, and mods.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Positron" target="_blank" rel="noopener">See the Files</a></div></article>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="center">Prusawire</h2>
+      <p class="lead center" style="margin-bottom:46px">Converting a Prusa MK3 or MK4? You want these.</p>
+      <div class="grid grid--3">
+        <article class="card"><div class="card__body"><h3>Prusawire Docs</h3><p>Parts list, belts, software, and tuning.</p><a class="btn btn--sm" href="https://prusawire.positron3d.com" target="_blank" rel="noopener">Open the Docs</a></div></article>
+        <article class="card"><div class="card__body"><h3>Assembly Manual</h3><p>The full 2026.R1 build guide, as a PDF.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Prusawire/blob/main/Manuals/Prusawire_2026.R1_Assembly_Manual.pdf" target="_blank" rel="noopener">Open the Manual</a></div></article>
+        <article class="card"><div class="card__body"><h3>Prusawire GitHub</h3><p>Source files, printable parts, and mods.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Prusawire" target="_blank" rel="noopener">See the Files</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2>Find us on Printables</h2>
+      <p class="lead">Download our models, and post your makes.</p>
+      <p style="margin-top:24px"><a class="btn" href="https://www.printables.com/@Positron3D_4402425" target="_blank" rel="noopener">Our Printables Page</a></p>
     </div>
   </section>'''
 write("documentation.html", page("documentation", "Documentation | Positron 3D",
-      "Positron documentation — the Wiki, GitHub source files, and the LDO assembly guide.", docs_body))
+      "Documentation for the Positron and Prusawire — guides, assembly manuals, and source files.", docs_body))
 
 # ---------------------------------------------------------------- CREDITS
 team = [
@@ -425,50 +463,62 @@ team_cards = "\n        ".join(
     f'<div class="team-card"><div class="name">{n}</div><div class="role">{r}</div></div>' for n, r in team)
 
 ldo = [
-    ("Jason", "His passion for the Positron Project and his willingness to support the open-source community have helped us thrive."),
-    ("Dave", "Dave has straight up told us when designs were dumb, and significantly helped us re-design a vast majority of the Positron to make it what it is today."),
-    ("Cameron", "Cameron helped guide us while our team was small, providing sound advice on how to approach various aspects of this project."),
-    ("Rebecca", "Rebecca and her team are behind the LDO Guide that we all follow; their hard work makes the Positron assembly extremely approachable for all skill levels."),
-    ("The Rest of the LDO Team", "There are many faces behind LDO we don't get to interact with, but LDO as a whole are dedicated to the larger 3D printing community. Their undying passion for open-source projects helped Positron through some tough times. Without LDO, Positron might not have come to fruition."),
+    ("Jason", "His passion for the project and support for open source have helped us thrive."),
+    ("Dave", "He told us straight up when designs were dumb, then helped us redesign most of the Positron into what it is today."),
+    ("Cameron", "He guided us while our team was small, with sound advice on how to approach the project."),
+    ("Rebecca", "She and her team are behind the LDO Guide we all follow. Their work makes the build approachable at any skill level."),
 ]
-ldo_cards = "\n        ".join(
-    f'<div class="thanks-block"><h3>{n}</h3><p>{d}</p></div>' for n, d in ldo)
-
 thanks = [
-    ("Thank you to our Retailers", "A big shout-out to all our retailers who spotted this quirky machine and took a leap of faith with it. Collaborating with them to offer top-notch support to every member of our community has been incredibly rewarding — and now we're proud to call many of them our friends."),
-    ("Thank you to our Reviewers", "We've dispatched numerous units to content creators and reviewers, trusting them to give us honest feedback on our machine. These insights have prompted countless tweaks to parts, enhanced user experiences, and refined software. We stand by our policy of not asking for anything in return when we send out a printer, ensuring the feedback is as genuine and unbiased as possible."),
-    ("Thank you to our Beta Testers", "Positron went through many iterations until we settled on the current design, starting with the original v3 Alpha. We've implemented many changes based on their feedback — without them, we wouldn't have the foundation we needed to build something great."),
-    ("Thank you to the Voron Team", "Steve, Nero, and other members of the Voron team were very willing to provide critical feedback, helping us re-design aspects of the machine to improve the user experience. The Voron team set an example for what an open-source 3D printer project should be, and we heavily copied their homework — but made sure to re-write the answers in our own words. Jokes aside, they're amazing and passionate, and this wouldn't have been possible without their guidance and inspiration."),
-    ("Thank you to the Original Duo — Kralyn & Danning", "The original designers and team members who started this journey. While they've had to step away due to professional obligations, none of this could have happened without them. They put their trust in Nomad, who took the torch and ran with it to keep this crazy dream alive. They still keep in touch and are incredibly proud of how far the project has come."),
+    ("Our Retailers", "You spotted this quirky machine and took a leap of faith. Supporting the community together has been a joy, and we're proud to call many of you friends."),
+    ("Our Reviewers", "Your honest feedback led to countless tweaks to parts and software. We never ask for anything in return when we send out a printer, so it stays that way."),
+    ("Our Beta Testers", "You've been with us through many iterations, starting with the original V3 Alpha. Your feedback is the foundation the current design is built on."),
+    ("The Voron Team", "Steve, Nero, and others gave us critical feedback and set the example for open-source printers. We heavily copied their homework, but re-wrote the answers in our own words."),
 ]
-thanks_blocks = "\n        ".join(
-    f'<div class="thanks-block"><h3>{t}</h3><p>{d}</p></div>' for t, d in thanks)
+def _people(items):
+    return "\n        ".join(
+        f'<article class="card"><div class="card__body"><h3>{n}</h3><p>{d}</p></div></article>' for n, d in items)
 
 credits_body = page_hero("Credits", "None of this would have been possible without the people behind the Positron Project.", "banner.jpg") + f'''
 
   <section class="section">
     <div class="container">
+      <h2 class="center">The Original Duo</h2>
+      <p class="lead center">Kralyn and Danning designed the first Positron and started this journey. Work has since pulled them away, but they trusted Nomad to carry the torch. They still keep in touch, and they're incredibly proud of how far it has come.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
       <h2 class="center">The Positron Team</h2>
-      <p class="lead center" style="margin-bottom:46px">Thank you to the crew that keeps this crazy dream alive.</p>
+      <p class="lead center" style="margin-bottom:46px">The crew that keeps this crazy dream alive.</p>
       <div class="team-grid">
         {team_cards}
       </div>
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <h2 class="center">Our Sponsors</h2>
+      <p class="lead center" style="margin-bottom:46px">The makers and manufacturers who help bring Positron to life.</p>
+{PARTNER_GRID}    </div>
+  </section>
+
   <section class="section section--alt">
     <div class="container">
-      <h2 class="center">Thank you to the LDO Team</h2>
-      <div class="prose" style="margin:36px auto 0">
-        {ldo_cards}
+      <h2 class="center">The LDO Team</h2>
+      <p class="lead center" style="margin-bottom:46px">There are many more faces at LDO than these four. Without them, Positron might never have happened.</p>
+      <div class="grid grid--4">
+        {_people(ldo)}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="prose" style="margin:0 auto">
-        {thanks_blocks}
+      <h2 class="center" style="margin-bottom:46px">And Thank You To</h2>
+      <div class="grid grid--4">
+        {_people(thanks)}
       </div>
     </div>
   </section>'''

@@ -18,12 +18,12 @@ caption = "via @Koosh"
 category = "community"
 
 [[photos]]
-file = "gallery/Nero3D.png"
+file = "gallery/Nero3D.jpg"
 caption = "via @Nero3D"
 category = "community"
 
 [[photos]]
-file = "gallery/Nero3D-2.png"
+file = "gallery/Nero3D-2.jpg"
 caption = "via @Nero3D"
 category = "community"
 
@@ -89,7 +89,7 @@ category = "positron"
 
 [[photos]]
 file = "card-printers.jpg"
-caption = "Positron at rest"
+caption = "Positron kit parts"
 category = "positron"
 
 [[photos]]
@@ -139,8 +139,8 @@ category = "prusawire"
 
 [[photos]]
 file = "card-discord.jpg"
-caption = "Community"
-category = "community"
+caption = "Positron base close-up"
+category = "positron"
 
 [[photos]]
 file = "award.webp"

@@ -174,6 +174,7 @@ p  { margin: 0 0 1rem; color: var(--muted); }
 .card__body h3 { margin: 0; }
 .card__body p { margin: 0; flex: 1; }
 .card__body .btn { align-self: flex-start; margin-top: 12px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0 10px; } /* two buttons side by side in a card */
 
 /* feature card (icon) */
 .feature { display: flex; gap: 16px; align-items: flex-start; }
@@ -233,10 +234,11 @@ p  { margin: 0 0 1rem; color: var(--muted); }
 /* retailer list */
 .pill-list { display: flex; flex-wrap: wrap; gap: 12px; }
 .region-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+.region-block > p { margin-bottom: 14px; }
+.store { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; margin-top: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; color: var(--text); transition: border-color .15s ease; }
+.store:hover { border-color: var(--accent); color: var(--text); }
+.store .loc { color: var(--muted); font-size: .85rem; text-align: right; }
 .region-block h3 { color: var(--accent); font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
-.retailer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-.retailer:last-child { border-bottom: 0; }
-.retailer .loc { color: var(--muted); font-size: .85rem; }
 
 /* team grid (credits) */
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 18px; }
@@ -425,9 +427,6 @@ p  { margin: 0 0 1rem; color: var(--muted); }
 .post-body .highlight .gh, .post-body .highlight .gu { color: var(--accent); font-weight: 700; }
 .post-body .video { position: relative; aspect-ratio: 16 / 9; margin: 1.5em 0; clear: both; }
 .post-body .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
-.thanks-block { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 26px; margin-bottom: 22px; }
-.thanks-block h3 { color: var(--text); margin-bottom: .4rem; }
-.thanks-block p:last-child { margin-bottom: 0; }
 
 /* spec list */
 .specs { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
