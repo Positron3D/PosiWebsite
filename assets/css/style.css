@@ -160,6 +160,7 @@ p  { margin: 0 0 1rem; color: var(--muted); }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
+.card--wide { grid-column: 1 / -1; } /* a card that takes a whole grid row */
 
 .card {
   background: var(--surface); border: 1px solid var(--border);

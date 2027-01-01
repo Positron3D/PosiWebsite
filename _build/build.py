@@ -517,10 +517,10 @@ docs_body = page_hero("Documentation", "Pick your printer. Guides, manuals, and 
     <div class="container">
       <h2 class="center">Positron</h2>
       <p class="lead center" style="margin-bottom:46px">Got the kit? Time to build.</p>
-      <div class="grid grid--3">
+      <div class="grid grid--2 grid--projects">
         <article class="card"><div class="card__body"><h3>Positron Wiki</h3><p>Setup, maintenance, troubleshooting, and how it all works.</p><a class="btn btn--sm" href="https://wiki.positron3d.com/Printers/Positron/" target="_blank" rel="noopener">Open the Wiki</a></div></article>
-        <article class="card"><div class="card__body"><h3>LDO Assembly Guide</h3><p>The step-by-step guide for building your V3.2 kit.</p><a class="btn btn--sm" href="https://ldomotion.com/p/assembly/Positron-V32" target="_blank" rel="noopener">Open the Guide</a></div></article>
         <article class="card"><div class="card__body"><h3>Positron GitHub</h3><p>Source files, printable parts, and mods.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Positron" target="_blank" rel="noopener">See the Files</a></div></article>
+        <article class="card card--wide"><div class="card__body"><h3>LDO Assembly Guide</h3><p>The step-by-step guide for building your V3.2 kit.</p><a class="btn btn--sm" href="https://ldomotion.com/p/assembly/Positron-V32" target="_blank" rel="noopener">Open the Guide</a></div></article>
       </div>
     </div>
   </section>
