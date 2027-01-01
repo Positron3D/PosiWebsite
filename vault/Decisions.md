@@ -19,7 +19,9 @@ Newest first. One entry per styling or process call, with the reason.
 - **Printables** is linked from the footer and the Documentation page.
 - **Gallery photos over 2200 px were resized**, and two PNG photos became JPEGs, to speed up the page. No other edits.
 - **`positron.html` is the store page.** Kits come first, then parts, then the pitch. Each store is a full-width `.store` button (replaces `.retailer`). On Our Projects, Positron's button is Buy and Prusawire's is Get Parts (its parts list). Proton keeps Details because it isn't for sale.
-- **3DJake removed** from the retailers: its page says the shop no longer sells the kit.
+- **3DJake and DMS removed** from the retailers. 3DJake's page says the shop no longer sells the kit, and the DMS kit page is a 404.
+- **Versions use a lowercase v** (Positron v3.2), because the v means version. Brand Manual 1.2 says the same.
+- **Old sponsor files stay in the repo** (e.g. `partner-eibos.webp`), in case a sponsor comes back.
 
 ## 2026-11-05: 3DPrintTopia photo under the partner grid
 

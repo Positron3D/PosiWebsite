@@ -177,7 +177,7 @@ home_body = '''  <section class="hero">
       <h2 class="center">Official Project Partners</h2>
       <p class="lead center" style="margin-bottom:46px">The makers and manufacturers who help bring Positron to life.</p>
       <!-- Partner chips: match each chip to its logo (--chip-bg) and trim logo padding. See the "partners / logos" note in assets/css/style.css. -->
-''' + PARTNER_GRID + '''      <img class="section-photo" src="assets/img/3dprinttopia-sponsors.jpg" alt="Two Positron printers on a table at 3DPrintTopia, with partner plates, including EIBOS and SendCutSend, in front of them" width="2000" height="1333" loading="lazy">
+''' + PARTNER_GRID + '''      <img class="section-photo" src="assets/img/3dprinttopia-sponsors.jpg" alt="Two Positron printers on a table at 3DPrintTopia, with partner plates, including SendCutSend, in front of them" width="2000" height="1333" loading="lazy">
     </div>
   </section>
 
@@ -241,7 +241,7 @@ write("index.html", page("index", "Positron 3D — Compact, Portable, Capable",
       "Positron is the ultimate portable 3D printer designed to be lightweight, reliable, and capable. Fully open source and an approachable assembly.", home_body))
 
 # ---------------------------------------------------------------- PRINTERS
-printers_body = page_hero("Our Projects", "At Positron3D, we make printers fun. Here are a few of our chaotic projects.", "feature-bg.jpg") + '''
+printers_body = page_hero("Our Projects", "At Positron 3D, we make printers fun. Here are a few of our chaotic projects.", "feature-bg.jpg") + '''
 
   <section class="section">
     <div class="container">
@@ -266,7 +266,7 @@ printers_body = page_hero("Our Projects", "At Positron3D, we make printers fun. 
     </div>
   </section>'''
 write("printers.html", page("printers", "Our Projects | Positron 3D",
-      "At Positron3D, we make printers fun. Explore the Positron, Proton, Prusawire, and Gluon extruder.", printers_body))
+      "At Positron 3D, we make printers fun. Explore the Positron, Proton, Prusawire, and Gluon extruder.", printers_body))
 
 # ---------------------------------------------------------------- POSITRON
 positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a complete D.I.Y. kit. Pick a store near you, or print and source the parts yourself.", "card-printers.jpg") + '''
@@ -283,7 +283,6 @@ positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a comple
           <a class="store" href="https://www.matterhackers.com/store/l/ldo-positron-3d-printer-kit/sk/MVXG5G0R" target="_blank" rel="noopener"><b>MatterHackers</b><span class="loc">PA / CA</span></a>
         </div>
         <div class="region-block"><h3>UK</h3>
-          <a class="store" href="https://www.desktopmachineshop.com/shop/ldo-positron-v3-2-90" target="_blank" rel="noopener"><b>DMS</b><span class="loc"></span></a>
           <a class="store" href="https://www.onetwo3d.co.uk/product/ldo-positron-3-2-diy-kit/" target="_blank" rel="noopener"><b>OneTwo3D</b><span class="loc"></span></a>
         </div>
         <div class="region-block"><h3>EU / Israel</h3>
@@ -342,9 +341,9 @@ positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a comple
       <h2 class="center">Positron v3 Forks</h2>
       <p class="lead center" style="margin-bottom:46px">We no longer support the original v3, but these community forks carry it on.</p>
       <div class="grid grid--3">
-        <article class="card"><div class="card__body"><h3>Positron LT</h3><p>The first Positron fork to make the original V3 more accessible. Many LT team members are now part of the Positron team.</p><a class="btn btn--sm" href="https://github.com/Audiotronix/Positron_LT" target="_blank" rel="noopener">Details</a></div></article>
-        <article class="card"><div class="card__body"><h3>JourneyMaker</h3><p>One of the first Positron V3 forks with machined parts available.</p><a class="btn btn--sm" href="https://github.com/mcfazio2001/JourneyMaker-Positron" target="_blank" rel="noopener">Details</a></div></article>
-        <article class="card"><div class="card__body"><h3>Lemontron</h3><p>Building off the LT and JourneyMaker, the Lemontron turns the V3 into an easy-to-print unibody design.</p><a class="btn btn--sm" href="https://lemontron.com" target="_blank" rel="noopener">Details</a></div></article>
+        <article class="card"><div class="card__body"><h3>Positron LT</h3><p>The first Positron fork to make the original v3 more accessible. Many LT team members are now part of the Positron team.</p><a class="btn btn--sm" href="https://github.com/Audiotronix/Positron_LT" target="_blank" rel="noopener">Details</a></div></article>
+        <article class="card"><div class="card__body"><h3>JourneyMaker</h3><p>One of the first Positron v3 forks with machined parts available.</p><a class="btn btn--sm" href="https://github.com/mcfazio2001/JourneyMaker-Positron" target="_blank" rel="noopener">Details</a></div></article>
+        <article class="card"><div class="card__body"><h3>Lemontron</h3><p>Building off the LT and JourneyMaker, the Lemontron turns the v3 into an easy-to-print unibody design.</p><a class="btn btn--sm" href="https://lemontron.com" target="_blank" rel="noopener">Details</a></div></article>
       </div>
     </div>
   </section>'''
@@ -520,7 +519,7 @@ docs_body = page_hero("Documentation", "Pick your printer. Guides, manuals, and 
       <div class="grid grid--2 grid--projects">
         <article class="card"><div class="card__body"><h3>Positron Wiki</h3><p>Setup, maintenance, troubleshooting, and how it all works.</p><a class="btn btn--sm" href="https://wiki.positron3d.com/Printers/Positron/" target="_blank" rel="noopener">Open the Wiki</a></div></article>
         <article class="card"><div class="card__body"><h3>Positron GitHub</h3><p>Source files, printable parts, and mods.</p><a class="btn btn--sm" href="https://github.com/Positron3D/Positron" target="_blank" rel="noopener">See the Files</a></div></article>
-        <article class="card card--wide"><div class="card__body"><h3>LDO Assembly Guide</h3><p>The step-by-step guide for building your V3.2 kit.</p><a class="btn btn--sm" href="https://ldomotion.com/p/assembly/Positron-V32" target="_blank" rel="noopener">Open the Guide</a></div></article>
+        <article class="card card--wide"><div class="card__body"><h3>LDO Assembly Guide</h3><p>The step-by-step guide for building your v3.2 kit.</p><a class="btn btn--sm" href="https://ldomotion.com/p/assembly/Positron-V32" target="_blank" rel="noopener">Open the Guide</a></div></article>
       </div>
     </div>
   </section>
@@ -574,7 +573,7 @@ ldo = [
 thanks = [
     ("Our Retailers", "You spotted this quirky machine and took a leap of faith. Supporting the community together has been a joy, and we're proud to call many of you friends."),
     ("Our Reviewers", "Your honest feedback led to countless tweaks to parts and software. We never ask for anything in return when we send out a printer, so it stays that way."),
-    ("Our Beta Testers", "You've been with us through many iterations, starting with the original V3 Alpha. Your feedback is the foundation the current design is built on."),
+    ("Our Beta Testers", "You've been with us through many iterations, starting with the original v3 Alpha. Your feedback is the foundation the current design is built on."),
     ("The Voron Team", "Steve, Nero, and others gave us critical feedback and set the example for open-source printers. We heavily copied their homework, but re-wrote the answers in our own words."),
 ]
 def _people(items):
