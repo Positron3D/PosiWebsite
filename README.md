@@ -1,1 +1,1 @@
-Screenshots for PR #15, made with _build/preview.py. Safe to delete this branch after the PR is merged.
+Screenshots for PosiWebsite #15, PositronWiki #3 and Prusawire #93. Safe to delete this branch after all three are merged.
