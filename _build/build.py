@@ -294,6 +294,7 @@ positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a comple
         </div>
       </div>
       <p class="center" style="margin-top:30px">No store near you? <a href="https://ldomotion.com/resellers" target="_blank" rel="noopener">See all LDO resellers →</a></p>
+      <p class="center" style="color:var(--muted)">* Affiliate link. It helps support the Positron Project.</p>
     </div>
   </section>
 
@@ -443,6 +444,7 @@ gluon_body = page_hero("Gluon Extruder", "Small extruder. Big pull.", "feature-b
           <p>The Gluon is an ultra-compact direct drive extruder. A large ring gear sits right behind the motor, and its outer teeth grip the filament directly, so the whole thing stays small.</p>
           <p><strong>Designed and tested by Georgijs</strong>, building on Nomad's original Gluon concept.</p>
           <ul class="specs">
+            <li><b>Status</b> Open beta, files still changing</li>
             <li><b>Gear ratio</b> 6:1</li>
             <li><b>Pulling force</b> About 32.6 N (3.33 kgf), theoretical</li>
             <li><b>Width</b> 60 mm</li>
@@ -503,6 +505,7 @@ gluon_body = page_hero("Gluon Extruder", "Small extruder. Big pull.", "feature-b
     <div class="container center">
       <h2>Build Your Own</h2>
       <p class="lead">Find the files on Printables, as the Gluon Toolhead - Slimstruder.</p>
+      <p class="lead"><strong>It's still a beta.</strong> The files aren't complete and there's no build guide yet. You'll need to get the ring gear made yourself, and don't print the parts in PLA.</p>
       <div class="btn-row btn-row--center"><a class="btn" href="https://www.printables.com/model/1896716-gluon-toolhead-slimstruder" target="_blank" rel="noopener">Get the Files</a><a class="btn btn--ghost" href="https://github.com/Positron3D/Gluon-Extruder" target="_blank" rel="noopener">See the Original Concept</a></div>
     </div>
   </section>'''
