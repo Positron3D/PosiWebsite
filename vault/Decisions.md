@@ -1,13 +1,22 @@
 ---
 type: log
 title: Decisions
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [positron, decisions]
 ---
 
 # Decisions
 
 Newest first. One entry per styling or process call, with the reason.
+
+## 2027-01-01: Color painter page
+
+- **`painter.html` ("Paint Your Positron")** shows the Positron v3.2 in 3D with a Primary and an Accent picker, 12 color ideas, and tap-a-part to paint just that part. It's linked from the Our Projects menu, the footer, and "Print Your Own" on the Positron page.
+- **Solid colors only.** Multi-color patterns were tried and dropped, so every scheme can be printed with the release STLs.
+- **Parts follow the STL file names:** Primary, Accent or [a]. Parts marked "Any" follow Primary. The lip spool holder mod in the CAD is treated as Accent.
+- **Model:** `assets/models/positron-v3-2.json` (about 2 MB) is a simplified mesh made from `PositronV3.2.2_2026-01-26.step`, with hidden hardware removed. It's for display only, and has to be made again when the CAD changes.
+- **Share links** keep the scheme in the address after the `#`, so there's no server or tracking.
+- **`--stage`** is a new grey token for the 3D view, because black parts disappear on the site background.
 
 ## 2026-12-31: Site cleanup
 
