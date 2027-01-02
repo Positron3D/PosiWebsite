@@ -24,12 +24,13 @@ def header(active):
     links = []
     for label, href in NAV_ITEMS:
         if label.startswith("Our Projects"):
-            cur = ' aria-current="page"' if active in ("printers","positron","proton","prusawire","gluon") else ""
+            cur = ' aria-current="page"' if active in ("printers","positron","proton","prusawire","gluon","painter") else ""
             links.append(
                 '<li class="nav__item dropdown">'
                 f'<a href="printers.html" aria-haspopup="true"{cur}>Our Projects ▾</a>'
                 '<ul class="dropdown__menu">'
                 '<li><a href="positron.html">Positron</a></li>'
+                '<li><a href="painter.html">Paint Your Positron</a></li>'
                 '<li><a href="proton.html">Proton</a></li>'
                 '<li><a href="prusawire.html">Prusawire</a></li>'
                 '<li><a href="gluon.html">Gluon Extruder</a></li>'
@@ -81,6 +82,7 @@ def footer(extra_scripts=""):
           <h4>Explore</h4>
           <ul>
             <li><a href="documentation.html">Documentation</a></li>
+            <li><a href="painter.html">Paint Your Positron</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="credits.html">Credits</a></li>
@@ -311,6 +313,7 @@ positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a comple
         </div>
         <div class="region-block"><h3>Print Your Own</h3>
           <p>Free files. Print most parts in ABS or ASA.</p>
+          <a class="store" href="painter.html"><b>Try Your Colors</b><span class="loc">3D preview</span></a>
           <a class="store" href="https://www.printables.com/model/932474-positron-3d-parts" target="_blank" rel="noopener"><b>Printables</b><span class="loc">All parts</span></a>
           <a class="store" href="https://github.com/Positron3D/Positron" target="_blank" rel="noopener"><b>GitHub</b><span class="loc">Newest files</span></a>
         </div>
@@ -352,6 +355,51 @@ write("positron.html", page("positron", "Buy a Positron v3.2 | Positron 3D",
       "The Positron v3.2 portable 3D printer — D.I.Y. kits, parts, and forks. Find where to buy worldwide.", positron_body))
 
 # ---------------------------------------------------------------- PROTON
+# Color painter: 3D preview of the printed parts in any primary/accent colors.
+# Logic in assets/js/painter.js; model in assets/models/positron-v3-2.json (from the v3.2.2 CAD).
+painter_body = '''  <section class="page-hero painter-hero">
+    <div class="page-hero__bg" style="background-image:url('assets/img/card-printers.jpg')"></div>
+    <div class="container">
+      <h1>Paint Your Positron</h1>
+      <p class="lead center">Try filament colors on the Positron v3.2 before you print a single part.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container painter">
+      <div class="painter__stage" id="stage">
+        <canvas id="view" role="img" aria-label="3D view of a Positron v3.2 in the chosen colors"></canvas>
+        <p class="painter__hint" id="hint">Loading the printer…</p>
+        <div id="partbox" class="painter__part" hidden>
+          <h3 id="pname"></h3>
+          <div class="painter__row"><input type="color" id="pcol" aria-label="Color for this part"><button class="btn btn--sm btn--ghost" id="preset">Back to scheme</button><button class="btn btn--sm btn--ghost" id="pclose">Done</button></div>
+        </div>
+        <div class="painter__views" id="views"></div>
+      </div>
+      <div class="painter__panel">
+        <div><h3>Colors</h3><div id="cols"></div>
+          <div class="painter__row"><button class="btn btn--sm btn--ghost" id="undo">Undo</button><button class="btn btn--sm btn--ghost" id="swap">Swap</button><button class="btn btn--sm" id="copy">Copy Colors</button></div>
+          <p class="painter__msg" id="msg" aria-live="polite"></p></div>
+        <div><h3>Ideas</h3><div class="painter__ideas" id="ideas"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="grid grid--3">
+        <div class="feature feature--center"><div><h4>Primary</h4><p>Side panels, toolhead housing, extruder body, Z drive and the back of the touchscreen. Files marked "Primary".</p></div></div>
+        <div class="feature feature--center"><div><h4>Accent</h4><p>Front bumper, grills, corners, mid panels, toolboard cover and touchscreen front. Files marked "Accent" or [a].</p></div></div>
+        <div class="feature feature--center"><div><h4>Ready to Print?</h4><p>Print most parts in ABS or ASA, then follow the docs.</p><p><a class="btn btn--sm" href="https://github.com/Positron3D/Positron/tree/main/Printed%20Parts%20%26%20CAD%20Models/Current%20Release%20Printed%20Parts" target="_blank" rel="noopener">Get the Files</a></p></div></div>
+      </div>
+    </div>
+  </section>'''
+painter_scripts = '''  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="assets/js/painter.js"></script>
+'''
+write("painter.html", page("painter", "Paint Your Positron | Positron 3D",
+      "Try filament colors on a 3D Positron v3.2, part by part, before you print.", painter_body, extra_scripts=painter_scripts))
+
 proton_body = page_hero("Proton", "Me Me Big Boi.", "printer-proton.jpg") + '''
 
   <section class="section">

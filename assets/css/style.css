@@ -18,6 +18,7 @@
   --ok:        #3fb950;    /* brand status colours */
   --warn:      #d29922;
   --err:       #ef4444;
+  --stage:     #666e78;    /* mid grey behind the color painter, so black and white parts both read */
   --radius:    16px;
   --maxw:      1180px;
   --shadow:    0 12px 40px rgba(0,0,0,.45);
@@ -569,3 +570,35 @@ p  { margin: 0 0 1rem; color: var(--muted); }
 
 /* parallax fallback for touch */
 @media (hover: none) { .hero__bg { background-attachment: scroll; } }
+
+/* ---------- Color painter (painter.html) ---------- */
+.painter-hero { padding: 56px 0 30px; min-height: 0; }
+.painter-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.painter-hero .lead { margin-bottom: 0; }
+.painter { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 26px; align-items: start; }
+.painter > * { min-width: 0; }
+.painter__stage { position: sticky; top: 92px; height: min(74vh, 700px); min-height: 420px; background: var(--stage); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.painter__stage canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.painter__hint { position: absolute; left: 16px; top: 12px; right: 16px; margin: 0; color: var(--text); font-size: .9rem; pointer-events: none; }
+.painter__views { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.painter__views button, .painter__ideas button { font: 600 .9rem var(--font); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; min-height: 42px; padding: 0 16px; cursor: pointer; }
+.painter__views button:hover, .painter__ideas button:hover { border-color: var(--accent); }
+.painter__panel { display: grid; gap: 26px; }
+.painter__panel h3 { margin-bottom: 10px; }
+.painter__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.painter__color { display: grid; grid-template-columns: 54px minmax(0, 1fr) 104px; gap: 12px; align-items: center; margin-bottom: 8px; }
+.painter input[type="color"] { width: 54px; height: 42px; padding: 0; background: none; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }
+.painter input::-webkit-color-swatch-wrapper { padding: 4px; }
+.painter input::-webkit-color-swatch { border: 0; border-radius: 8px; }
+.painter__color input[type="text"] { width: 104px; height: 42px; padding: 0 10px; font: 500 1rem var(--font); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.painter__color input[type="text"]:focus { outline: 0; border-color: var(--accent); }
+.painter__msg { margin: 10px 0 0; font-size: .92rem; min-height: 1.5em; overflow-wrap: anywhere; }
+.painter__part { position: absolute; left: 12px; top: 64px; max-width: calc(100% - 24px); padding: 14px 16px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); }
+.painter__ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.painter__ideas button { border-radius: 12px; padding: 8px 10px; text-align: left; }
+.painter__ideas i { display: flex; border: 1px solid var(--stage); height: 22px; border-radius: 6px; overflow: hidden; margin-bottom: 6px; }
+.painter__ideas b { flex: 1; }
+.painter__ideas button[aria-pressed="true"] { border-color: var(--accent); }
+.painter :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) { .painter { grid-template-columns: minmax(0, 1fr); } .painter__stage { position: relative; top: 0; height: 58vh; min-height: 340px; } }
+@media (max-width: 560px) { .painter__views button { padding: 0 12px; } }
