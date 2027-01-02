@@ -1,13 +1,19 @@
 ---
 type: log
 title: Decisions
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [positron, decisions]
 ---
 
 # Decisions
 
 Newest first. One entry per styling or process call, with the reason.
+
+## 2027-01-02: Simpler menu, and the painter is now the Configurator
+
+- **"Our Projects" in the nav is one plain button.** The dropdown is gone. `printers.html` and the footer list the projects.
+- **Documentation is out of the top nav.** The page stays, linked from the homepage and the footer, and each printer has its own Documentation button.
+- **The color painter is called "Positron Configurator"** and has its own section on the Positron page, in place of the small "Try Your Colors" link. "Positron" stays in the page title so it isn't mixed up with the Prusawire Configurator. The address is still `painter.html`, so shared color links keep working.
 
 ## 2027-01-01: Color painter page
 

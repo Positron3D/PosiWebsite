@@ -7,14 +7,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 NAV_ITEMS = [
     ("Home", "index.html"),
-    ("Our Projects ▾", "printers.html"),  # dropdown handled specially
-    ("Documentation", "documentation.html"),
+    ("Our Projects", "printers.html"),
     ("Gallery", "gallery.html"),
     ("Blog", "blog.html"),
     ("Merch", "https://nomadsgalaxy-shop.fourthwall.com"),
     ("Credits", "credits.html"),
     ("Contact", "contact.html"),
 ]
+
+# These pages light up "Our Projects" in the menu.
+PROJECT_PAGES = ("positron", "painter", "proton", "prusawire", "gluon")
 
 BSKY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5.7 3.3C8.2 5.2 10.9 9 12 11c1.1-2 3.8-5.8 6.3-7.7 1.8-1.4 4.7-2.4 4.7.9 0 .7-.4 5.5-.6 6.3-.7 2.6-3.4 3.3-5.7 2.9 4.1.7 5.1 3 2.9 5.3-4.3 4.4-6.1-1.1-6.6-2.5-.1-.3-.2-.4-.2-.3-.1-.1-.1 0-.2.3-.5 1.4-2.3 6.9-6.6 2.5-2.2-2.3-1.2-4.6 2.9-5.3-2.3.4-5-.3-5.7-2.9C2.7 9.8 2.3 5 2.3 4.2c0-3.3 2.9-2.3 4.7-.9z"/></svg>'
 GH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.3v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>'
@@ -23,22 +25,9 @@ DISCORD = '<svg viewBox="0 -28.5 256 256" width="18" height="18" preserveAspectR
 def header(active):
     links = []
     for label, href in NAV_ITEMS:
-        if label.startswith("Our Projects"):
-            cur = ' aria-current="page"' if active in ("printers","positron","proton","prusawire","gluon","painter") else ""
-            links.append(
-                '<li class="nav__item dropdown">'
-                f'<a href="printers.html" aria-haspopup="true"{cur}>Our Projects ▾</a>'
-                '<ul class="dropdown__menu">'
-                '<li><a href="positron.html">Positron</a></li>'
-                '<li><a href="painter.html">Paint Your Positron</a></li>'
-                '<li><a href="proton.html">Proton</a></li>'
-                '<li><a href="prusawire.html">Prusawire</a></li>'
-                '<li><a href="gluon.html">Gluon Extruder</a></li>'
-                '</ul></li>')
-            continue
         ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
         key = href.replace(".html","")
-        cur = ' aria-current="page"' if key == active else ""
+        cur = ' aria-current="page"' if key == active or (key == "printers" and active in PROJECT_PAGES) else ""
         links.append(f'<li><a href="{href}"{ext}{cur}>{label}</a></li>')
     links_html = "\n          ".join(links)
     return f'''  <header class="site-header">
@@ -82,7 +71,7 @@ def footer(extra_scripts=""):
           <h4>Explore</h4>
           <ul>
             <li><a href="documentation.html">Documentation</a></li>
-            <li><a href="painter.html">Paint Your Positron</a></li>
+            <li><a href="painter.html">Positron Configurator</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="credits.html">Credits</a></li>
@@ -313,7 +302,6 @@ positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a comple
         </div>
         <div class="region-block"><h3>Print Your Own</h3>
           <p>Free files. Print most parts in ABS or ASA.</p>
-          <a class="store" href="painter.html"><b>Try Your Colors</b><span class="loc">3D preview</span></a>
           <a class="store" href="https://www.printables.com/model/932474-positron-3d-parts" target="_blank" rel="noopener"><b>Printables</b><span class="loc">All parts</span></a>
           <a class="store" href="https://github.com/Positron3D/Positron" target="_blank" rel="noopener"><b>GitHub</b><span class="loc">Newest files</span></a>
         </div>
@@ -329,6 +317,14 @@ positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a comple
   </section>
 
   <section class="section">
+    <div class="container center">
+      <h2>Configurator</h2>
+      <p class="lead center">Pick your colors and see them on a 3D Positron v3.2 before you print.</p>
+      <p style="margin-top:30px"><a class="btn" href="painter.html">Open the Configurator</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
     <div class="container">
       <h2 class="center" style="margin-bottom:46px">Why a Positron?</h2>
       <div class="grid grid--3">
@@ -340,7 +336,7 @@ positron_body = page_hero("Get a Positron", "The Positron v3.2 comes as a comple
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section">
     <div class="container">
       <h2 class="center">Positron v3 Forks</h2>
       <p class="lead center" style="margin-bottom:46px">We no longer support the original v3, but these community forks carry it on.</p>
@@ -360,7 +356,7 @@ write("positron.html", page("positron", "Buy a Positron v3.2 | Positron 3D",
 painter_body = '''  <section class="page-hero painter-hero">
     <div class="page-hero__bg" style="background-image:url('assets/img/card-printers.jpg')"></div>
     <div class="container">
-      <h1>Paint Your Positron</h1>
+      <h1>Positron Configurator</h1>
       <p class="lead center">Try filament colors on the Positron v3.2 before you print a single part.</p>
     </div>
   </section>
@@ -397,7 +393,7 @@ painter_body = '''  <section class="page-hero painter-hero">
 painter_scripts = '''  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="assets/js/painter.js"></script>
 '''
-write("painter.html", page("painter", "Paint Your Positron | Positron 3D",
+write("painter.html", page("painter", "Positron Configurator | Positron 3D",
       "Try filament colors on a 3D Positron v3.2, part by part, before you print.", painter_body, extra_scripts=painter_scripts))
 
 proton_body = page_hero("Proton", "Me Me Big Boi.", "printer-proton.jpg") + '''
