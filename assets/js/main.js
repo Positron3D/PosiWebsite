@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    // collapse on link tap (but let dropdown parent toggle open)
+    // collapse on link tap
     nav.querySelectorAll(".nav__links a").forEach(function (a) {
       a.addEventListener("click", function (e) {
         if (a.getAttribute("href") === "#") { e.preventDefault(); return; }
